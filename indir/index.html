@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilmecik'i indirin</title>
+<meta name="description" content="Bilmecik'i Google Play'den indirin. 2-4 yaş çocuklar için sesli bilmece ve bulmaca oyunları.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://bilmecik.com.tr/indir/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../stil.css">
+<style>
+  /* Sosyal medya bağlantılarının indiği sayfa. Instagram gibi uygulama içi tarayıcılar Play bağlantısını Play Store
+     uygulamasına aktaramadığı için Android'de düğme Play Store'u doğrudan açar. Kampanya adı bağlantıdan gelir
+     (/indir/?k=hikaye), Play bağlantısına utm etiketi olarak geçer. Sayaç ya da çerez yok. */
+  .indir { max-width: 480px; text-align: center; }
+  .indir-maskot { display: block; width: 132px; height: auto; margin: -6px auto 0; }
+  .indir h1 { margin: 6px 0 8px; font-size: clamp(30px, 8vw, 38px); line-height: 1.1; font-weight: 1000; }
+  .indir .ozet { margin: 0 auto 28px; max-width: 22em; font-size: 18px; line-height: 1.45; font-weight: 700; }
+  .indir-dugme {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    min-height: 52px;
+    padding: .5em .9em .5em 2.3em;
+    background: #fff;
+    color: var(--lacivert);
+    border: 3px solid var(--lacivert);
+    border-radius: .8em;
+    font-weight: 1000;
+    font-size: 22px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    transform: rotate(-2deg);
+    box-shadow: 0 5px 0 rgba(29, 43, 79, .16);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .indir-dugme::before {
+    /* bilet zımbası, ana sayfadaki biletle aynı */
+    content: "";
+    position: absolute;
+    left: .7em;
+    top: 50%;
+    width: .9em;
+    height: .9em;
+    margin-top: -.45em;
+    border-radius: 50%;
+    background: var(--sari);
+    border: 2.5px solid var(--lacivert);
+    box-sizing: border-box;
+  }
+  .indir-dugme svg { flex: none; width: 1.2em; height: 1.2em; }
+  @media (hover: hover) {
+    .indir-dugme:hover { transform: rotate(-2deg) translateY(-2px); box-shadow: 0 7px 0 rgba(29, 43, 79, .2); }
+  }
+  .indir-dugme:active { transform: rotate(-2deg) translateY(2px); box-shadow: 0 2px 0 rgba(29, 43, 79, .2); }
+  .indir-dugme:focus-visible { outline: 3px solid var(--mavi); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .indir-dugme { transition: none; }
+    .indir-dugme:hover, .indir-dugme:active { transform: rotate(-2deg); }
+  }
+  .indir-ipucu { margin: 26px 0 0; padding: 14px 16px; background: #fff; border: 3px solid var(--lacivert); border-radius: 16px; font-size: 16px; line-height: 1.45; font-weight: 700; text-align: left; }
+  .indir-kopyala { margin-top: 18px; min-height: 44px; padding: 8px 18px; background: transparent; color: var(--lacivert); border: 2px solid var(--lacivert); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .indir-kopyala:focus-visible { outline: 3px solid var(--mavi); outline-offset: 3px; }
+  .indir-not { margin: 22px 0 0; font-size: 16px; line-height: 1.45; font-weight: 700; }
+  .indir-not a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lacivert); }
+</style>
+</head>
+<body class="belge-sayfa">
+<header class="ust-serit"><a class="logo" href="../"><img src="../resim/bilmecik-yazi.svg" width="426" height="103" alt="Bilmecik ana sayfa"></a></header>
+<main class="belge indir">
+<img class="indir-maskot" src="../resim/maskot/merhaba.svg" width="660" height="680" alt="">
+<h1>Bilmecik</h1>
+<p class="ozet">2-4 yaş çocuklar için sesli bilmece ve bulmaca oyunları. Reklamsız ve internetsiz.</p>
+<a id="play" class="indir-dugme" href="https://play.google.com/store/apps/details?id=com.bilmecik.app&amp;utm_source=site&amp;utm_campaign=indir"><span>Google Play'de aç</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<p id="ipucu" class="indir-ipucu" hidden>Play Store açılmazsa sağ üstteki üç noktaya dokunup "Tarayıcıda aç"ı seçin, sonra düğmeye yeniden basın.</p>
+<p><button id="kopyala" class="indir-kopyala" type="button">Bağlantıyı kopyala</button></p>
+<p id="ios" class="indir-not" hidden>Bilmecik şimdilik yalnız Android telefon ve tabletlerde çalışıyor.</p>
+<p class="indir-not"><a href="../">Bilmecik'in oyun evini gezin</a></p>
+</main>
+<script>
+(function () {
+  var paket = 'com.bilmecik.app';
+  var soz = new URLSearchParams(location.search);
+  var temiz = function (deger, yedek) {
+    deger = (deger || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    return deger || yedek;
+  };
+  var etiket = 'utm_source=' + temiz(soz.get('s'), 'instagram') + '&utm_campaign=' + temiz(soz.get('k'), 'indir');
+  var web = 'https://play.google.com/store/apps/details?id=' + paket + '&' + etiket;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var uygulamaIci = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|Twitter|Snapchat/i.test(ua);
+  var dugme = document.getElementById('play');
+  dugme.href = web;
+  if (android) {
+    // Play Store uygulamasını doğrudan açar. Play Store yoksa web sayfasına düşer.
+    dugme.href = 'intent://details?id=' + paket + '&referrer=' + encodeURIComponent(etiket) +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    if (uygulamaIci) document.getElementById('ipucu').hidden = false;
+  } else if (ios) {
+    document.getElementById('ios').hidden = false;
+  }
+  var kopyala = document.getElementById('kopyala');
+  kopyala.addEventListener('click', function () {
+    var bitti = function () { kopyala.textContent = 'Bağlantı kopyalandı'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(web).then(bitti, function () { window.prompt('Bağlantıyı kopyalayın', web); });
+    } else {
+      window.prompt('Bağlantıyı kopyalayın', web);
+    }
+  });
+})();
+</script>
+</body>
+</html>
