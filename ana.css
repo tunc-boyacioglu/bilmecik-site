@@ -169,15 +169,53 @@
   line-height: 1.35;
   font-weight: 800;
 }
-.play-rozet {
-  /* Google'ın resmi rozeti (11.12.2026, uygulama Play'de yayına girdi). Rozetin kendisine dokunulmaz, yalnız boyutu değişir. */
-  display: inline-block;
+.play-bilet {
+  /* Mağaza bağlantısı, eski "Yakında" biletiyle aynı görünüm. Ölçüler yazı boyuna bağlı (em), bilet iki satıra inmez,
+     yazı sütuna sığacak kadar küçülür, en çok 20 piksel. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
   margin: 0 0 18px;
-  border-radius: 10px;
-  line-height: 0;
+  padding: .45em .8em .45em 2.3em;
+  background: #fff;
+  color: var(--lacivert);
+  border: 3px solid var(--lacivert);
+  border-radius: .8em;
+  font-weight: 1000;
+  font-size: clamp(15px, calc((100vw - 46px) / 16.6), 20px);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  box-shadow: 0 5px 0 rgba(29, 43, 79, .16);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-.play-rozet img { display: block; width: 190px; height: auto; }
-.play-rozet:focus-visible { outline: 3px solid var(--lacivert); outline-offset: 3px; }
+.play-bilet::before {
+  /* bilet zımbası */
+  content: "";
+  position: absolute;
+  left: .7em;
+  top: 50%;
+  width: .9em;
+  height: .9em;
+  margin-top: -.45em;
+  border-radius: 50%;
+  background: var(--sari);
+  border: 2.5px solid var(--lacivert);
+  box-sizing: border-box;
+}
+.play-bilet svg { flex: none; width: 1.2em; height: 1.2em; }
+@media (hover: hover) {
+  .play-bilet:hover { transform: rotate(-2deg) translateY(-2px); box-shadow: 0 7px 0 rgba(29, 43, 79, .2); }
+}
+.play-bilet:active { transform: rotate(-2deg) translateY(2px); box-shadow: 0 2px 0 rgba(29, 43, 79, .2); }
+.play-bilet:focus-visible { outline: 3px solid var(--mavi); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .play-bilet { transition: none; }
+  .play-bilet:hover, .play-bilet:active { transform: rotate(-2deg); }
+}
 .kapilara {
   /* Tunç 23.11.2026: dalgalı turuncu alt çizgi yazım hatası gibi duruyordu, düğme oldu */
   display: inline-flex;
@@ -259,7 +297,7 @@
   .giris-yazi { display: contents; }
   .logo { grid-column: 1 / -1; }
   .giris-cumle { grid-column: 1; grid-row: 2; }
-  .play-rozet { grid-column: 1; grid-row: 3; justify-self: start; }
+  .play-bilet { grid-column: 1; grid-row: 3; justify-self: start; font-size: clamp(15px, calc(((100vw - 52px) * .425 - 6px) / 16.6), 20px); }
   .kapilara { grid-column: 1; grid-row: 4; align-self: start; }
   .ev { grid-column: 2; grid-row: 2 / 6; align-self: end; width: 116%; margin: 0 -10% 0 0; }
   .gunes { top: 190px; right: auto; left: 50%; }
@@ -1180,7 +1218,6 @@
 .iletisim dl div { display: flex; flex-wrap: wrap; column-gap: 8px; }
 .iletisim dt { font-weight: 800; }
 .iletisim dd { margin: 0; font-weight: 600; }
-.marka-notu { grid-column: 1 / -1; margin: 0; font-weight: 600; }
 .iletisim a {
   display: inline-flex;
   align-items: center;
@@ -1242,8 +1279,7 @@
   .giris-yazi { display: block; padding-bottom: 50px; }
   .logo-svg { max-width: 100%; }
   .giris-cumle { margin: 10px 0 12px; font-size: 17px; }
-  .play-rozet { margin-bottom: 12px; }
-  .play-rozet img { width: 160px; }
+  .play-bilet { margin-bottom: 12px; font-size: clamp(15px, calc(((100vw - 58px) / 2 - 6px) / 16.6), 20px); }
   .kapilara { padding: 8px 10px 8px 14px; font-size: 16px; }
   .ev {
     grid-column: 2;
