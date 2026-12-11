@@ -104,6 +104,17 @@
     dugme.href = 'intent://details?id=' + paket + '&referrer=' + encodeURIComponent(etiket) +
       '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
     if (uygulamaIci) document.getElementById('ipucu').hidden = false;
+    // Sayfa yüklenince Play Store kendiliğinden açılır, oturumda bir kez (Play'den geri dönen tekrar gönderilmez).
+    // Yükleme bitmeden gidilmez, reklamın sayfa görüntüleme ölçümü sayfanın açıldığını görsün. Açılmazsa düğme yerinde durur.
+    var git = function () {
+      try {
+        if (sessionStorage.getItem('playGitti')) return;
+        sessionStorage.setItem('playGitti', '1');
+      } catch (e) { /* depolama kapalıysa yine bir kez dener */ }
+      location.href = dugme.href;
+    };
+    var bekle = function () { setTimeout(git, 600); };
+    if (document.readyState === 'complete') bekle(); else window.addEventListener('load', bekle);
   } else if (ios) {
     document.getElementById('ios').hidden = false;
   }

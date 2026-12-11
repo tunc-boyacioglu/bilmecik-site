@@ -563,6 +563,26 @@
       });
     })(maskotlar[j]);
   }
+
+  // Google Play bileti. Instagram gibi uygulama içi tarayıcılar Play bağlantısını Play Store uygulamasına aktaramadığı için Android'de
+  // bilet Play Store'u doğrudan açar (indir/ sayfasıyla aynı yol). Sosyal medyadan gelen bağlantıdaki kampanya adı (?k=, ?s=) utm
+  // etiketine geçer, yoksa site ve rozet. Sayaç ya da çerez yok.
+  var bilet = document.querySelector('.play-bilet');
+  if (bilet) {
+    var sorgu = new URLSearchParams(location.search);
+    var temiz = function (deger, yedek) {
+      deger = (deger || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+      return deger || yedek;
+    };
+    var paket = 'com.bilmecik.app';
+    var etiket = 'utm_source=' + temiz(sorgu.get('s'), 'site') + '&utm_campaign=' + temiz(sorgu.get('k'), 'rozet');
+    var web = 'https://play.google.com/store/apps/details?id=' + paket + '&' + etiket;
+    bilet.href = web;
+    if (/Android/i.test(navigator.userAgent || '')) {
+      bilet.href = 'intent://details?id=' + paket + '&referrer=' + encodeURIComponent(etiket) +
+        '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    }
+  }
 })();
 </script>
 </body>
