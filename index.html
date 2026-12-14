@@ -474,7 +474,7 @@
 </article>
 <article class="not not-satin">
 <h3>Satın alma</h3>
-<p>Telefonun dili Türkçeyse Yavru Hayvanları Kurtar ve Eşini Bul, başka bir dildeyse Eşini Bul ve Meyve Sepeti ücretsiz, Çiftlik hep açık. Öbür oyunlar tek seferlik ödemeyle açılır, ödemeyi Google Play alır. Tam sürüm aynı Google hesabıyla açılan telefon ve tabletlerde geçerlidir. Telefon değiştirirseniz “Geri yükle” düğmesi tam sürümü geri getirir.</p>
+<p>Telefonun dili Türkçeyse Yavru Hayvanları Kurtar ve Eşini Bul, başka bir dildeyse Eşini Bul ve Meyve Sepeti ücretsiz, Çiftlik hep açık. Öbür oyunlar tek seferlik ödemeyle açılır, ödemeyi Android'de Google Play, iPhone ve iPad'de App Store alır. Tam sürüm aynı Google ya da Apple hesabıyla açılan telefon ve tabletlerde geçerlidir, iPhone ve iPad'de Aile Paylaşımı'na açıktır. Telefon değiştirirseniz “Geri yükle” düğmesi tam sürümü geri getirir.</p>
 </article>
 <aside class="not not-dso" aria-label="Ekran süresi önerisi">
 <p>Dünya Sağlık Örgütü'nün 2019 tarihli rehberi, 2-4 yaş çocukların ekran karşısında hareketsiz geçirdiği sürenin günde 1 saati geçmemesini öneriyor. Daha azı daha iyi.</p>
@@ -504,6 +504,8 @@
 <li><a href="gizlilik/">Gizlilik politikası</a></li>
 <li><a href="on-bilgilendirme/">Ön bilgilendirme formu</a></li>
 <li><a href="mesafeli-satis/">Mesafeli satış sözleşmesi</a></li>
+<li><a href="on-bilgilendirme/app-store/">App Store ön bilgilendirme formu</a></li>
+<li><a href="mesafeli-satis/app-store/">App Store mesafeli satış sözleşmesi</a></li>
 <li><a href="privacy/" lang="en" hreflang="en">Privacy policy</a></li>
 </ul>
 </nav>
@@ -578,7 +580,12 @@
     var etiket = 'utm_source=' + temiz(sorgu.get('s'), 'site') + '&utm_campaign=' + temiz(sorgu.get('k'), 'rozet');
     var web = 'https://play.google.com/store/apps/details?id=' + paket + '&' + etiket;
     bilet.href = web;
-    if (/Android/i.test(navigator.userAgent || '')) {
+    // iPhone ve iPad'de bilet App Store'u açar (iOS sürümü, 2026). iPadOS masaüstü tarayıcı kimliği gösterir, dokunmatik Mac ile ayrılır.
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+      bilet.href = 'https://apps.apple.com/app/id6847280017';
+      bilet.querySelector('span').textContent = "App Store'dan indirin";
+    } else if (/Android/i.test(ua)) {
       bilet.href = 'intent://details?id=' + paket + '&referrer=' + encodeURIComponent(etiket) +
         '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
     }
