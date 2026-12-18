@@ -754,7 +754,7 @@
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, .35);
 }
 .kapi.acik .asma { opacity: 0; transform: rotate(30deg) translateY(-6px); }
-/* Kart solda: sağındaki kapının önünde Bilmecik duruyorsa (Kurbağa Atla, Eşini Bul'un solunda, 10.12.2026) */
+/* Kart solda: sağındaki kapının önünde Bilmecik duruyorsa (Yavru Hayvanları Kurtar, Eşini Bul'un solunda, 10.12.2026) */
 .asma-sol { right: auto; left: 0; transform: rotate(-9deg); }
 .kapi.acik .asma-sol { transform: rotate(-30deg) translateY(-6px); }
 
