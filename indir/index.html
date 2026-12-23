@@ -55,6 +55,8 @@
     box-sizing: border-box;
   }
   .indir-dugme svg { flex: none; width: 1.2em; height: 1.2em; }
+  .indir-dugmeler { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 0; }
+  #appstore::before { background: var(--mavi); }
   @media (hover: hover) {
     .indir-dugme:hover { transform: rotate(-2deg) translateY(-2px); box-shadow: 0 7px 0 rgba(29, 43, 79, .2); }
   }
@@ -77,7 +79,7 @@
 <img class="indir-maskot" src="../resim/maskot/merhaba.svg" width="660" height="680" alt="">
 <h1>Bilmecik</h1>
 <p class="ozet">2-4 yaş çocuklar için sesli bilmece ve bulmaca oyunları. Reklamsız ve internetsiz.</p>
-<a id="play" class="indir-dugme" href="https://play.google.com/store/apps/details?id=com.bilmecik.app&amp;utm_source=site&amp;utm_campaign=indir"><span>Google Play'de aç</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="indir-dugmeler"><a id="play" class="indir-dugme" href="https://play.google.com/store/apps/details?id=com.bilmecik.app&amp;utm_source=site&amp;utm_campaign=indir"><span>Google Play'de aç</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a id="appstore" class="indir-dugme" href="https://apps.apple.com/app/id6847280017"><span>App Store'da aç</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <p id="ipucu" class="indir-ipucu" hidden>Play Store açılmazsa sağ üstteki üç noktaya dokunup "Tarayıcıda aç"ı seçin, sonra düğmeye yeniden basın.</p>
 <p><button id="kopyala" class="indir-kopyala" type="button">Bağlantıyı kopyala</button></p>
 <p class="indir-not"><a href="../">Bilmecik'in oyun evini gezin</a></p>
@@ -117,8 +119,8 @@
   } else if (ios) {
     // iPhone ve iPad: App Store, Android'deki gibi oturumda bir kez kendiliğinden açılır
     web = 'https://apps.apple.com/app/id6847280017';
-    dugme.href = web;
-    dugme.querySelector('span').textContent = "App Store'da aç";
+    var app = document.getElementById('appstore');
+    app.parentNode.insertBefore(app, dugme);
     var gitIos = function () {
       try {
         if (sessionStorage.getItem('appStoreGitti')) return;

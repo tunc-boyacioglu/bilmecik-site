@@ -169,6 +169,9 @@
   line-height: 1.35;
   font-weight: 800;
 }
+.biletler { display: flex; flex-wrap: wrap; gap: 14px 16px; margin: 0 0 20px; }
+.play-bilet i { font-style: normal; }
+.app-bilet::before { background: var(--mavi) !important; }
 .play-bilet {
   /* Mağaza bağlantısı, eski "Yakında" biletiyle aynı görünüm. Ölçüler yazı boyuna bağlı (em), bilet iki satıra inmez,
      yazı sütuna sığacak kadar küçülür, en çok 20 piksel. */
@@ -177,7 +180,6 @@
   align-items: center;
   gap: .4em;
   min-height: 44px;
-  margin: 0 0 18px;
   padding: .45em .8em .45em 2.3em;
   background: #fff;
   color: var(--lacivert);
@@ -297,7 +299,8 @@
   .giris-yazi { display: contents; }
   .logo { grid-column: 1 / -1; }
   .giris-cumle { grid-column: 1; grid-row: 2; }
-  .play-bilet { grid-column: 1; grid-row: 3; justify-self: start; font-size: clamp(15px, calc(((100vw - 52px) * .425 - 6px) / 16.6), 20px); }
+  .biletler { grid-column: 1; grid-row: 3; justify-self: start; }
+  .play-bilet { font-size: clamp(15px, calc(((100vw - 52px) * .425 - 6px) / 16.6), 20px); }
   .kapilara { grid-column: 1; grid-row: 4; align-self: start; }
   .ev { grid-column: 2; grid-row: 2 / 6; align-self: end; width: 116%; margin: 0 -10% 0 0; }
   .gunes { top: 190px; right: auto; left: 50%; }
@@ -1279,7 +1282,9 @@
   .giris-yazi { display: block; padding-bottom: 50px; }
   .logo-svg { max-width: 100%; }
   .giris-cumle { margin: 10px 0 12px; font-size: 17px; }
-  .play-bilet { margin-bottom: 12px; font-size: clamp(15px, calc(((100vw - 58px) / 2 - 6px) / 16.6), 20px); }
+  .biletler { gap: 10px; margin-bottom: 14px; }
+  .play-bilet { font-size: 17px; }
+  .play-bilet i { display: none; }
   .kapilara { padding: 8px 10px 8px 14px; font-size: 16px; }
   .ev {
     grid-column: 2;
